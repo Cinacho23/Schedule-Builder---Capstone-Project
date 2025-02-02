@@ -55,4 +55,14 @@ jobs:
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_01C476F20A9A4E5DB8C6AC
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_01C476F20A9A4E5DB8C6AC9024573F35 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_9F943F92FF4C43DBA633DEBD9B433BBA }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_521BBE0417CC434C98D62139E0D2C838 }}
+
+      - name: Deploy to Azure Web App
+        id: deploy-to-webapp
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: "first-year-schedule-builder"
+          slot-name: "Production"
+          package: build # Deploys only the built app
