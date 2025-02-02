@@ -54,4 +54,4 @@ jobs:
           app-name: "CU-1st-year-schedule-maker"
           slot-name: "Production"
           package: build # Deploy the actual build folder
-          publish-profile: ${{ secrets.AZUREA
+          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_346428F935F945C7A186518C148F6AC6 }}
