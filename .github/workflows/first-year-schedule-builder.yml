@@ -43,6 +43,7 @@ jobs:
       name: "Production"
       url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
     permissions:
+      id-token: write # Required for Azure login
       contents: read # Required for actions/checkout
 
     steps:
