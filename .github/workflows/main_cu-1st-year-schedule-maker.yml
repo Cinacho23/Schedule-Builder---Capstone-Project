@@ -21,17 +21,17 @@ jobs:
 
       - name: Install dependencies
         run: npm install
-        working-directory: ../1st-year-schedule-builder # Adjust to your actual React app folder name
+        working-directory: 1st-year-schedule-builder # Adjust to your actual React app folder name
 
       - name: Build React app
         run: npm run build
-        working-directory: ../1st-year-schedule-builder
+        working-directory: 1st-year-schedule-builder
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: react-app
-          path: ../1st-year-schedule-builder/build # Corrected path to React build folder
+          path: 1st-year-schedule-builder/build # Corrected path to React build folder
 
   deploy:
     runs-on: ubuntu-latest
