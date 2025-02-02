@@ -1,37 +1,42 @@
-name: Build and deploy React app to Azure Web App - CU-1st-year-schedule-maker
+# Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
+# More GitHub Actions for Azure: https://github.com/Azure/actions
+
+name: Build and deploy Node.js app to Azure Web App - CU-1st-year-schedule-maker
 
 on:
   push:
     branches:
-      - "*" # Runs on all branches
+      - main
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read #This is required for actions/checkout
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Set up Node.js version
+        uses: actions/setup-node@v3
         with:
-          node-version: "18"
+          node-version: "20.x"
 
-      - name: Install dependencies
-        run: npm install
-        working-directory: 1st-year-schedule-builder
+      - name: npm install, build, and test
+        run: |
+          npm install
+          npm run build --if-present
+          npm run test --if-present
 
-      - name: Build React app
-        run: npm run build
-        working-directory: 1st-year-schedule-builder
+      - name: Zip artifact for deployment
+        run: zip release.zip ./* -r
 
-      - name: Upload build artifact
+      - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
         with:
-          name: react-app
-          path: 1st-year-schedule-builder/build # Upload the built React files
+          name: node-app
+          path: release.zip
 
   deploy:
     runs-on: ubuntu-latest
@@ -39,19 +44,30 @@ jobs:
     environment:
       name: "Production"
       url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
+    permissions:
+      id-token: write #This is required for requesting the JWT
+      contents: read #This is required for actions/checkout
 
     steps:
-      - name: Download build artifact
+      - name: Download artifact from build job
         uses: actions/download-artifact@v4
         with:
-          name: react-app
-          path: build # Ensure the build folder is in the correct location
+          name: node-app
 
-      - name: Deploy to Azure Web App
+      - name: Unzip artifact for deployment
+        run: unzip release.zip
+
+      - name: Login to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_B878515692BB48D4B0C6272DD87DF871 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_4EE4B58A9D1947B495048562F0F1C459 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_F2E4F2E5C63C473191932A694D8B1D86 }}
+
+      - name: "Deploy to Azure Web App"
         id: deploy-to-webapp
         uses: azure/webapps-deploy@v3
         with:
           app-name: "CU-1st-year-schedule-maker"
           slot-name: "Production"
-          package: build # Deploy the actual build folder
-          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_346428F935F945C7A186518C148F6AC6 }}
+          package: .
