@@ -3,7 +3,7 @@ name: Build and deploy React app to Azure Web App - CU-1st-year-schedule-maker
 on:
   push:
     branches:
-      - "*" # Triggers on all branches
+      - "*" # Runs on all branches
   workflow_dispatch:
 
 jobs:
@@ -21,7 +21,7 @@ jobs:
 
       - name: Install dependencies
         run: npm install
-        working-directory: 1st-year-schedule-builder # Adjust to your actual React app folder name
+        working-directory: 1st-year-schedule-builder
 
       - name: Build React app
         run: npm run build
@@ -31,7 +31,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: react-app
-          path: 1st-year-schedule-builder/build # Corrected path to React build folder
+          path: 1st-year-schedule-builder/build # Upload the built React files
 
   deploy:
     runs-on: ubuntu-latest
@@ -45,7 +45,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: react-app
-          path: .
+          path: build # Ensure the build folder is in the correct location
 
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
@@ -53,5 +53,5 @@ jobs:
         with:
           app-name: "CU-1st-year-schedule-maker"
           slot-name: "Production"
-          package: .
-          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_346428F935F945C7A186518C148F6AC6 }}
+          package: build # Deploy the actual build folder
+          publish-profile: ${{ secrets.AZUREA
