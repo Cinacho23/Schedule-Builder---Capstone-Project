@@ -1,4 +1,4 @@
-class Coures {
+class Course {
     constructor({ code, name, program, term, sections }){
         this.code = code
         this.name = name
