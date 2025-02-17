@@ -1,0 +1,110 @@
+/* Import Google Font */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap");
+
+.mainDiv {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(to bottom, #333333, #000000);
+  overflow-y: scroll;
+}
+
+.import-csv-student-info {
+  width: 50%;
+  height: 100%;
+  flex: 1;
+  padding: 1%;
+  margin-bottom: 100px;
+}
+
+.import-csv-course-info {
+  width: 50%;
+  height: 100%;
+  flex: 1;
+  padding: 1%;
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: white;
+}
+
+h3 {
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: #dddddd;
+}
+
+h5 {
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: #dddddd;
+}
+
+.generateScheduleButton {
+  width: 200px;
+  height: 35px;
+  border-radius: 5px;
+  font-size: 18px;
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  background: black;
+  border: 1px solid white;
+  color: white;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+.generateScheduleButton:hover {
+  color: red;
+  border: 1.5px solid red;
+}
+
+.CarletonLogoDiv {
+  margin-right: 5%;
+  text-align: center;
+}
+
+.csv-container {
+  text-align: center;
+  padding: 20px;
+}
+
+.file-input {
+  margin-bottom: 20px;
+  padding: 10px;
+  border: 2px solid #555;
+  background: #222;
+  color: white;
+  cursor: pointer;
+}
+
+.csv-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #333;
+  color: white;
+}
+
+.csv-table th,
+.csv-table td {
+  border: 1px solid #555;
+  padding: 8px;
+  text-align: left;
+}
+
+.csv-table th {
+  background: #444;
+}
+
+.csv-table tr:nth-child(even) {
+  background: #222;
+}
