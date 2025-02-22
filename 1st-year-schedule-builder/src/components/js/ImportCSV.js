@@ -1,13 +1,17 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 // css
 import "../css/ImportCSV.css";
 
-// images
-import ImagePlaceholder from "../images/Image_Placeholder.png";
-
 // main page code
 const HomePage = () => {
+  const navigate = useNavigate();
+
+  const goToDisplaySchedulesPage = () => {
+    navigate("/DisplaySchedules");
+  };
+
   // student list table data,headers and csv file upload
   const [studentTableData, setStudentTableData] = useState([]);
   const [studentHeader, setStudentHeaders] = useState([]);
@@ -120,7 +124,12 @@ const HomePage = () => {
           </table>
         )}
         <div class="buttonDiv">
-          <button className="generateScheduleButton">Build Schedules</button>{" "}
+          <button
+            className="generateScheduleButton"
+            onClick={goToDisplaySchedulesPage}
+          >
+            Build Schedules
+          </button>
         </div>
       </div>
     </div>

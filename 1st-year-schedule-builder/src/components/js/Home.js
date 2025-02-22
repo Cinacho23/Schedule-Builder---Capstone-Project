@@ -4,8 +4,6 @@ import { useNavigate } from "react-router-dom";
 // CSS
 import "../css/Home.css";
 
-// Images
-import CULogo from "../images/Carleton_Logo.jpg";
 import ImagePlaceholder from "../images/Image_Placeholder.png";
 
 // Main page code

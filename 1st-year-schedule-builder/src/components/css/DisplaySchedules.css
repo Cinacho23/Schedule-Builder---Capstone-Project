@@ -1,0 +1,162 @@
+/* Import Google Font */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap");
+
+.mainDiv {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(to bottom, #333333, #000000);
+  overflow: hidden;
+  flex-direction: column;
+  padding: 10px;
+}
+
+.left_half_page {
+  width: 50%;
+  height: 100%;
+  flex: 1;
+}
+
+.right_half_page {
+  width: 50%;
+  height: 100%;
+  flex: 1;
+  padding-left: 5%;
+  padding-top: 5%;
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: white;
+}
+
+h3 {
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: #dddddd;
+}
+
+h5 {
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: #dddddd;
+}
+
+.enterButton {
+  width: 100px;
+  height: 100px;
+  border-radius: 5px;
+  font-size: 18px;
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  background: black;
+  border: 1px solid white;
+  color: white;
+}
+
+.enterButton:hover {
+  color: red;
+  border: 1.5px solid red;
+}
+
+.CarletonLogoDiv {
+  margin-right: 5%;
+  text-align: center;
+}
+
+/* Dropdown Button */
+.dropbtn {
+  background-color: #04aa6d;
+  color: white;
+  padding: 16px;
+  font-size: 16px;
+  border: none;
+}
+
+/* The container <div> - needed to position the dropdown content */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Dropdown Content (Hidden by Default) */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f1f1f1;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+/* Links inside the dropdown */
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+/* Change color of dropdown links on hover */
+.dropdown-content a:hover {
+  background-color: #ddd;
+}
+
+/* Show the dropdown menu on hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Change the background color of the dropdown button when the dropdown content is shown */
+.dropdown:hover .dropbtn {
+  background-color: #3e8e41;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f8f9fa;
+  margin: 0;
+  padding: 0;
+}
+
+.scheduleContainer {
+  margin-top: 15px;
+}
+
+table {
+  border-collapse: collapse;
+  background-color: #fff;
+  border: 2px solid #dee2e6;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+th,
+td {
+  border: 1px solid #dee2e6;
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background-color: #f2f2f2;
+  color: #343a40;
+}
+
+.highlight {
+  background-color: #f8f9fa;
+}
+
+.special {
+  background-color: #f0f0f0;
+}
+
+.exportScheduleButtonsDiv {
+}
