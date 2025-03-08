@@ -13,7 +13,7 @@ function Home() {
   };
 
   return (
-    <div class="main-div">
+    <div class="main-div-home">
       <div class="left-sub-div"></div>
       <div class="right-sub-div">
         <h1>First Year B.Eng Schedule Generator</h1>

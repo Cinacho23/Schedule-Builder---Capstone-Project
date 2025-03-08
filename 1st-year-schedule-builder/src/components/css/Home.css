@@ -1,10 +1,10 @@
 /* Import Google Font */
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap");
 
-.main-div {
+.main-div-home {
   background-color: black;
   height: 100vh;
-  width: 100wh;
+  width: 100vw;
   display: flex;
 }
 
