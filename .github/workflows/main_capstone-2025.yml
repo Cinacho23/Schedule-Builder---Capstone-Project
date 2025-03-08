@@ -25,16 +25,16 @@ jobs:
 
       - name: Install dependencies and build
         run: |
-          cd 1st-year-schedule-builder
+          cd 1st-year-schedule-builder  # Change to the correct directory
           npm install
           npm run build
-        working-directory: 1st-year-schedule-builder
+        working-directory: ./1st-year-schedule-builder # Ensure this is the correct path
 
       - name: Zip artifact for deployment
         run: |
-          cd 1st-year-schedule-builder
+          cd 1st-year-schedule-builder  # Change to the correct directory
           zip -r ../release.zip build/
-        working-directory: 1st-year-schedule-builder
+        working-directory: ./1st-year-schedule-builder # Ensure this is the correct path
 
       - name: Upload artifact for deployment
         uses: actions/upload-artifact@v4
