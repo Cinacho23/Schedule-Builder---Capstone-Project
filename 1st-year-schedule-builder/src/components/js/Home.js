@@ -4,8 +4,6 @@ import { useNavigate } from "react-router-dom";
 // CSS
 import "../css/Home.css";
 
-import ImagePlaceholder from "../images/Image_Placeholder.png";
-
 // Main page code
 function Home() {
   const navigate = useNavigate();
@@ -15,21 +13,30 @@ function Home() {
   };
 
   return (
-    <div className="mainDiv">
-      <div className="left_half_page"></div>
-      <div className="right_half_page">
-        <div className="CarletonLogoDiv">
-          <img
-            src={ImagePlaceholder} // Later, replace with `CULogo`
-            alt="Carleton University Logo - Placeholder for now"
-          />
-        </div>
-        <h1>Carleton University Course Schedule Generator</h1>
-        <h3>For Bachelor of Engineering Programs</h3>
+    <div class="main-div">
+      <div class="left-sub-div"></div>
+      <div class="right-sub-div">
+        <h1>First Year B.Eng Schedule Generator</h1>
+        <h3>Carleton University</h3>
         <h5>v1.0.0</h5>
-        <button className="enterButton" onClick={goToImportCSVPage}>
-          Enter
-        </button>
+        {/* Button is sourced from https://uiverse.io/reshades/dull-snake-38 */}
+        <button class="enter-button" onClick={goToImportCSVPage}>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="w-6 h-6"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75"
+            ></path>
+          </svg>
+          <div class="text">Enter</div>
+        </button>{" "}
       </div>
     </div>
   );

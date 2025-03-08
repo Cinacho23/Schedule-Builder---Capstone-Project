@@ -1,72 +1,75 @@
 /* Import Google Font */
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap");
 
-.mainDiv {
-  display: flex;
+.main-div {
+  background-color: black;
   height: 100vh;
-  width: 100vw;
-  background: linear-gradient(to bottom, #333333, #000000);
-  overflow: hidden;
+  width: 100wh;
+  display: flex;
 }
 
-.left_half_page {
-  width: 50%;
-  height: 100%;
-  flex: 1;
-}
-
-.right_half_page {
-  width: 50%;
-  height: 100%;
-  flex: 1;
-  padding-left: 5%;
+.right-sub-div {
+  width: 50vw;
+  height: 100vh;
   padding-top: 5%;
 }
 
-body {
-  margin: 0;
+.left-sub-div {
+  width: 50vw;
+  height: 100vh;
 }
 
-h1 {
+.right-sub-div h1 {
   font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
     "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
   font-weight: normal;
   color: white;
 }
 
-h3 {
+.right-sub-div h3 {
   font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
     "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
   font-weight: normal;
-  color: #dddddd;
-}
-
-h5 {
-  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
-    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
-  font-weight: normal;
-  color: #dddddd;
-}
-
-.enterButton {
-  margin-top: 10%;
-  width: 20%;
-  height: 5%;
-  border-radius: 5px;
-  font-size: 18px;
-  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
-    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
-  background: black;
-  border: 1px solid white;
   color: white;
 }
 
-.enterButton:hover {
-  color: red;
-  border: 1.5px solid red;
+.right-sub-div h5 {
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: white;
 }
 
-.CarletonLogoDiv {
-  margin-right: 5%;
-  text-align: center;
+/* Button style is sourced from https://uiverse.io/reshades/dull-snake-38 */
+.enter-button {
+  background-color: red;
+  color: white;
+  width: 8.5em;
+  height: 2.9em;
+  border: red 0.2em solid;
+  border-radius: 11px;
+  text-align: right;
+  transition: all 0.6s ease;
+}
+
+.enter-button:hover {
+  background-color: #404040;
+  cursor: pointer;
+  border: #404040 0.2em solid;
+}
+
+.enter-button svg {
+  width: 1.6em;
+  margin: -0.2em 0.8em 1em;
+  position: absolute;
+  display: flex;
+  transition: all 0.6s ease;
+}
+
+.enter-button:hover svg {
+  transform: translateX(5px);
+}
+
+.text {
+  margin: 0 1.5em;
 }
