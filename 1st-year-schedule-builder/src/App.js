@@ -1,22 +1,19 @@
-import logo from "./logo.svg";
-import "./App.css";
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
+import Home from "./components/js/Home";
+import ImportCSV from "./components/js/ImportCSV";
+import DisplaySchedules from "./components/js/DisplaySchedules";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>Capstone 1st Year Schedule Builder Project.</p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/ImportCSV" element={<ImportCSV />} />
+        <Route path="/DisplaySchedules" element={<DisplaySchedules />}></Route>
+      </Routes>
+    </Router>
   );
 }
 

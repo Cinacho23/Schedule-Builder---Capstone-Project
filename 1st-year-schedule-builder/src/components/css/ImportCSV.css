@@ -1,0 +1,118 @@
+/* Import Google Font */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap");
+
+.main-div-import-csv {
+  background-color: black;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  padding-left: 2.5%;
+  padding-right: 100px;
+}
+
+.step-1-import-students {
+  height: 100vh;
+}
+
+.step-2-import-courses {
+  height: 100vh;
+}
+
+.step-1-import-students h1 {
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: white;
+}
+
+.step-1-import-students h3 {
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: white;
+  margin-top: -0.5%;
+}
+
+.step-1-import-students h5 {
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: white;
+  margin-top: -0.5%;
+}
+
+.step-2-import-courses h5 {
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: white;
+  margin-top: -0.5%;
+}
+
+input {
+  color: white;
+  border-radius: 5px;
+}
+
+/* Button style is sourced from https://uiverse.io/reshades/dull-snake-38 */
+.button {
+  background-color: red;
+  color: white;
+  width: 9.5em;
+  height: 2.2em;
+  border: red 0.2em solid;
+  border-radius: 11px;
+  text-align: right;
+  transition: all 0.6s ease;
+}
+
+.generate-course-schedule-button {
+  background-color: red;
+  color: white;
+  width: 20em;
+  height: 3.5em;
+  border: red 0.2em solid;
+  border-radius: 11px;
+  text-align: right;
+  transition: all 0.6s ease;
+}
+
+.button:hover,
+.generate-course-schedule-button:hover {
+  background-color: #404040;
+  cursor: pointer;
+  border: #404040 0.2em solid;
+}
+
+.button svg {
+  width: 1.6em;
+  margin: -0.2em 0.8em 1em;
+  position: absolute;
+  display: flex;
+  transition: all 0.6s ease;
+}
+
+.button:hover svg {
+  transform: translateX(5px);
+}
+
+.text {
+  margin: 0 1.5em;
+}
+
+.generate-course-schedule-button svg {
+  width: 1.6em;
+  margin: -0.2em 0.8em 1em;
+  position: absolute;
+  display: flex;
+  transition: all 0.6s ease;
+}
+
+.generate-course-schedule-button:hover svg {
+  transform: translateX(5px);
+}
+
+.generate-course-schedule-button-div {
+  margin-bottom: 1.5em;
+}
