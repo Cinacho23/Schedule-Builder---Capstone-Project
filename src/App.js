@@ -9,9 +9,7 @@ function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/ImportCSV" element={<ImportCSV />} />
-        <Route path="/DisplaySchedules" element={<DisplaySchedules />}></Route>
+        
       </Routes>
     </Router>
   );
