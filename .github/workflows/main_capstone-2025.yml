@@ -71,4 +71,5 @@ jobs:
           app-name: 'capstone-2025'
           slot-name: 'Production'
           package: .
+          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_26A4C347A0844D7997C323F8D69CE618 }}
           
