@@ -6,11 +6,12 @@ import java.sql.*;
 import java.util.Arrays;
 
 public class DatabaseManager {
-    private static final String JDBC_URL = "LINK TO DATABASE";
-    private static final String USERNAME = "USERNAME GOES HERE!!!";
-    private static final String PASSWORD = "PASSWORD GOES HERE!!!";
+    private static final String JDBC_URL = "jdbc:postgresql://capstone-2025-server.postgres.database.azure.com:5432/postgres?user=ygtnoobqsg&password=sysc4907-2425-capstone&sslmode=require";
+    private static final String USERNAME = "ygtnoobqsg";
+    private static final String PASSWORD = "sysc4907-2425-capstone";
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws ClassNotFoundException{
+        Class.forName("org.postgresql.Driver");
         try (Connection connection = DriverManager.getConnection(JDBC_URL, USERNAME, PASSWORD)) {
             System.out.println("Connection to the Database Sucessful!!!");
 
