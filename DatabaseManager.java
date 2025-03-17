@@ -6,7 +6,7 @@ import java.sql.*;
 import java.util.Arrays;
 
 public class DatabaseManager {
-    private static final String JDBC_URL = "jdbc:postgresql://capstone-2025-server.postgres.database.azure.com:5432/postgres?user=ygtnoobqsg&password=sysc4907-2425-capstone&sslmode=require";
+    private static final String JDBC_URL = "jdbc:postgresql://capstone-2025-server-2.postgres.database.azure.com:5432/postgres?user=ygtnoobqsg&password=sysc4907-2425-capstone&sslmode=require";
     private static final String USERNAME = "ygtnoobqsg";
     private static final String PASSWORD = "sysc4907-2425-capstone";
 
@@ -40,6 +40,78 @@ public class DatabaseManager {
      */
     private static void createTables(Connection connection) throws SQLException {
         String[] sqlStatements = {
+                "CREATE TABLE IF NOT EXISTS Programs ( " +
+                        "    Program_ID SERIAL PRIMARY KEY, " +
+                        "    Program_Name VARCHAR(255), " +
+                        "    Num_Students INT, " +
+                        "    Num_Blocks_20h INT, " +
+                        "    Num_Blocks_10h INT " +
+                        ");",
+                "CREATE TABLE IF NOT EXISTS Blocks ( " +
+                    "    Block_ID SERIAL PRIMARY KEY, " +
+                    "    FK_Program_ID INT, " +
+                    "    Is_Completed BOOLEAN, " +
+                    "    Num_Students INT, " +
+                    "    FOREIGN KEY (FK_Program_ID) REFERENCES Programs(Program_ID) " +
+                    ");",
+                "CREATE TABLE IF NOT EXISTS Days ( " +
+                    "    Day_ID VARCHAR(255) PRIMARY KEY, " +
+                    "    Day VARCHAR(255) " +
+                    ");",
+
+                "CREATE TABLE IF NOT EXISTS Courses ( " +
+                    "    Course_ID VARCHAR(10) PRIMARY KEY, " +
+                    "    Course_Name VARCHAR(100), " +
+                    "    Semester INT, " +
+                    "    Has_Lab BOOLEAN, " +
+                    "    Has_Tutorial BOOLEAN, " +
+                    "    Course_Type INT " +
+                    ");",
+
+                "CREATE TABLE IF NOT EXISTS Course_Sections ( " +
+                    "    Section_ID VARCHAR(10) PRIMARY KEY, " +
+                    "    FK_Course_ID VARCHAR(255), " +
+                    "    FK_Days VARCHAR(255), " +
+                    "    Start_Time INT, " +
+                    "    End_Time INT, " +
+                    "    Capacity INT, " +
+                    "    FOREIGN KEY (FK_Course_ID) REFERENCES Courses(Course_ID), " +
+                    "    FOREIGN KEY (FK_Days) REFERENCES Days(Day_ID) " +
+                    ");",
+                "CREATE TABLE IF NOT EXISTS Labs ( " +
+                    "    Lab_ID SERIAL PRIMARY KEY, " +
+                    "    FK_Course_ID VARCHAR(255), " +
+                    "    FOREIGN KEY (FK_Course_ID) REFERENCES Courses(Course_ID) " +
+                    ");",
+                "CREATE TABLE IF NOT EXISTS Lab_Sections ( " +
+                    "    Section_ID SERIAL PRIMARY KEY, " +
+                    "    FK_Lab_ID INT, " +
+                    "    Section_Name VARCHAR(255), " +
+                    "    FK_Days VARCHAR(255), " +
+                    "    Start_Time INT, " +
+                    "    End_Time INT, " +
+                    "    Capacity INT, " +
+                    "    FOREIGN KEY (FK_Lab_ID) REFERENCES Labs(Lab_ID), " +
+                    "    FOREIGN KEY (FK_Days) REFERENCES Days(Day_ID) " +
+                    ");",
+
+                "CREATE TABLE IF NOT EXISTS Tutorials ( " +
+                    "    Tutorial_ID SERIAL PRIMARY KEY, " +
+                    "    FK_Course_ID VARCHAR(255), " +
+                    "    FOREIGN KEY (FK_Course_ID) REFERENCES Courses(Course_ID) " +
+                    ");",
+
+                "CREATE TABLE IF NOT EXISTS Tutorial_Sections ( " +
+                    "    Section_ID SERIAL PRIMARY KEY, " +
+                    "    FK_Tutorial_ID INT, " +
+                    "    Section_Name VARCHAR(255), " +
+                    "    FK_Days VARCHAR(255), " +
+                    "    Start_Time INT, " +
+                    "    End_Time INT, " +
+                    "    Capacity INT, " +
+                    "    FOREIGN KEY (FK_Tutorial_ID) REFERENCES Tutorials(Tutorial_ID), " +
+                    "    FOREIGN KEY (FK_Days) REFERENCES Days(Day_ID) " +
+                    ");",
                 "CREATE TABLE IF NOT EXISTS Students ( " +
                         "    Student_ID SERIAL PRIMARY KEY, " +
                         "    Email VARCHAR(255) UNIQUE, " +
@@ -48,83 +120,6 @@ public class DatabaseManager {
                         "    Year INT DEFAULT 1, " +
                         "    FOREIGN KEY (FK_Program_ID) REFERENCES Programs(Program_ID), " +
                         "    FOREIGN KEY (FK_Block_ID) REFERENCES Blocks(Block_ID) " +
-                        ");",
-
-                "CREATE TABLE IF NOT EXISTS Programs ( " +
-                        "    Program_ID SERIAL PRIMARY KEY, " +
-                        "    Program_Name VARCHAR(255), " +
-                        "    Num_Students INT, " +
-                        "    Num_Blocks_20h INT, " +
-                        "    Num_Blocks_10h INT " +
-                        ");",
-
-                "CREATE TABLE IF NOT EXISTS Blocks ( " +
-                        "    Block_ID SERIAL PRIMARY KEY, " +
-                        "    FK_Program_ID INT, " +
-                        "    Is_Completed BOOLEAN, " +
-                        "    Num_Students INT, " +
-                        "    FOREIGN KEY (FK_Program_ID) REFERENCES Programs(Program_ID) " +
-                        ");",
-
-                "CREATE TABLE IF NOT EXISTS Courses ( " +
-                        "    Course_ID VARCHAR(10) PRIMARY KEY, " +
-                        "    Course_Name VARCHAR(100), " +
-                        "    Semester INT, " +
-                        "    Has_Lab BOOLEAN, " +
-                        "    Has_Tutorial BOOLEAN, " +
-                        "    Course_Type INT " +
-                        ");",
-
-                "CREATE TABLE IF NOT EXISTS Days ( " +
-                        "    Day_ID VARCHAR(255) PRIMARY KEY, " +
-                        "    Day VARCHAR(255) " +
-                        ");",
-
-                "CREATE TABLE IF NOT EXISTS Course_Sections ( " +
-                        "    Section_ID VARCHAR(10) PRIMARY KEY, " +
-                        "    FK_Course_ID VARCHAR(255), " +
-                        "    FK_Days VARCHAR(255), " +
-                        "    Start_Time INT, " +
-                        "    End_Time INT, " +
-                        "    Capacity INT, " +
-                        "    FOREIGN KEY (FK_Course_ID) REFERENCES Courses(Course_ID), " +
-                        "    FOREIGN KEY (FK_Days) REFERENCES Days(Day_ID) " +
-                        ");",
-
-                "CREATE TABLE IF NOT EXISTS Labs ( " +
-                        "    Lab_ID SERIAL PRIMARY KEY, " +
-                        "    FK_Course_ID VARCHAR(255), " +
-                        "    FOREIGN KEY (FK_Course_ID) REFERENCES Courses(Course_ID) " +
-                        ");",
-
-                "CREATE TABLE IF NOT EXISTS Lab_Sections ( " +
-                        "    Section_ID SERIAL PRIMARY KEY, " +
-                        "    FK_Lab_ID INT, " +
-                        "    Section_Name VARCHAR(255), " +
-                        "    FK_Days VARCHAR(255), " +
-                        "    Start_Time INT, " +
-                        "    End_Time INT, " +
-                        "    Capacity INT, " +
-                        "    FOREIGN KEY (FK_Lab_ID) REFERENCES Labs(Lab_ID), " +
-                        "    FOREIGN KEY (FK_Days) REFERENCES Days(Day_ID) " +
-                        ");",
-
-                "CREATE TABLE IF NOT EXISTS Tutorials ( " +
-                        "    Tutorial_ID SERIAL PRIMARY KEY, " +
-                        "    FK_Course_ID VARCHAR(255), " +
-                        "    FOREIGN KEY (FK_Course_ID) REFERENCES Courses(Course_ID) " +
-                        ");",
-
-                "CREATE TABLE IF NOT EXISTS Tutorial_Sections ( " +
-                        "    Section_ID SERIAL PRIMARY KEY, " +
-                        "    FK_Tutorial_ID INT, " +
-                        "    Section_Name VARCHAR(255), " +
-                        "    FK_Days VARCHAR(255), " +
-                        "    Start_Time INT, " +
-                        "    End_Time INT, " +
-                        "    Capacity INT, " +
-                        "    FOREIGN KEY (FK_Tutorial_ID) REFERENCES Tutorials(Tutorial_ID), " +
-                        "    FOREIGN KEY (FK_Days) REFERENCES Days(Day_ID) " +
                         ");",
 
                 "CREATE TABLE IF NOT EXISTS Schedules ( " +
