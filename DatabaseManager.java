@@ -113,7 +113,7 @@ public class DatabaseManager {
                     "    FOREIGN KEY (FK_Days) REFERENCES Days(Day_ID) " +
                     ");",
                 "CREATE TABLE IF NOT EXISTS Students ( " +
-                        "    Student_ID SERIAL PRIMARY KEY, " +
+                        "    Student_ID INT  PRIMARY KEY, " +
                         "    Email VARCHAR(255) UNIQUE, " +
                         "    FK_Program_ID INT, " +
                         "    FK_Block_ID INT, " +

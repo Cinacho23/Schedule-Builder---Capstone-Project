@@ -28,16 +28,16 @@ function getDayDurations(schedule) {
     
     // Go through each course and calculate the earliest start and latest end time for each day
     schedule.forEach(course => {
-        course.days.forEach(day => {
+        course.time.days.forEach(day => {
             if (!dayDurations[day]) {
-                dayDurations[day] = { start: course.start_time, end: course.end_time };
+                dayDurations[day] = { start: course.time.start, end: course.time.end };
             } else {
                 // Update earliest start time and latest end time for each day
-                if (course.start_time < dayDurations[day].start) {
-                    dayDurations[day].start = course.start_time;
+                if (course.time.start < dayDurations[day].start) {
+                    dayDurations[day].start = course.time.start;
                 }
-                if (course.end_time > dayDurations[day].end) {
-                    dayDurations[day].end = course.end_time;
+                if (course.time.end > dayDurations[day].end) {
+                    dayDurations[day].end = course.time.end;
                 }
             }
         });
@@ -105,9 +105,9 @@ function findEarliestAndLatestTimes(schedule) {
     });
 
     schedule.forEach(course => {
-        course.days.forEach(day => {
-            const startTime = course.start_time;
-            const endTime = course.end_time;
+        course.time.days.forEach(day => {
+            const startTime = course.time.start;
+            const endTime = course.time.end;
 
             // Update earliest start time
             if (startTime < result[day].earliest) {
@@ -128,25 +128,36 @@ function findEarliestAndLatestTimes(schedule) {
 
 // Function to convert time in HH:MM format to minutes
 function convertTimeToMinutes(time) {
-    const [hours, minutes] = time.split(":").map(num => parseInt(num, 10));
+    if(!time){
+        console.warn("Missing time value, defaulting to 0 minutes");
+        return 0;
+    }
+    const parts = time.split(":");
+    if(parts.length !== 2){
+        console.warn(`Time "${time}" is not in expected HH:MM format, default to 0 minutes`);
+        return 0;
+    }
+    const [hours, minutes] = parts.map(num => parseInt(num, 10));
     return (hours * 60) + minutes;
 }
 
+module.exports = { rankSchedule };
+
 // Sample Schedule
-const sampleSchedule = [
-    { code: "MATH1004A", days: ["Monday", "Wednesday"], start_time: "10:05", end_time: "11:35" },
-    { code: "PHYS1001B", days: ["Tuesday", "Thursday"], start_time: "08:30", end_time: "10:00" },
-    { code: "COMP1405A", days: ["Wednesday", "Friday"], start_time: "13:00", end_time: "14:30" },
-    { code: "CHEM1101A", days: ["Tuesday", "Thursday"], start_time: "11:35", end_time: "13:00" },
-    { code: "ECOR1051A", days: ["Friday"], start_time: "08:30", end_time: "10:00" },
-    { code: "ELEC2501B", days: ["Tuesday", "Thursday"], start_time: "16:00", end_time: "17:30" }
-];
+// const sampleSchedule = [
+//     { code: "MATH1004A", days: ["Monday", "Wednesday"], start_time: "10:05", end_time: "11:35" },
+//     { code: "PHYS1001B", days: ["Tuesday", "Thursday"], start_time: "08:30", end_time: "10:00" },
+//     { code: "COMP1405A", days: ["Wednesday", "Friday"], start_time: "13:00", end_time: "14:30" },
+//     { code: "CHEM1101A", days: ["Tuesday", "Thursday"], start_time: "11:35", end_time: "13:00" },
+//     { code: "ECOR1051A", days: ["Friday"], start_time: "08:30", end_time: "10:00" },
+//     { code: "ELEC2501B", days: ["Tuesday", "Thursday"], start_time: "16:00", end_time: "17:30" }
+// ];
 
 //console.log(findEarliestAndLatestTimes(sampleSchedule));
 
 // Example usage
-console.log(rankSchedule(sampleSchedule));
-console.log(getDayDurations(sampleSchedule));
+// console.log(rankSchedule(sampleSchedule));
+// console.log(getDayDurations(sampleSchedule));
 
 
 

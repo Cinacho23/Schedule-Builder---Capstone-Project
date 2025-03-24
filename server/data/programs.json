@@ -1,0 +1,236 @@
+[
+    {
+      "id": 1,
+      "name": "Aerospace Engineering",
+      "requiredCourses": [
+        { "id": "MATH1004", "term": 1 },
+        { "id": "ECOR1045", "term": 6 },
+        { "id": "ECOR1047", "term": 6 },
+        { "id": "ECOR1046", "term": 7 },
+        { "id": "ECOR1048", "term": 7 },
+        { "id": "ECOR1055", "term": 1 },
+        { "id": "MATH1104", "term": 2 },
+        { "id": "CHEM1101", "term": 2 },
+        { "id": "PHYS1004", "term": 2 },
+        { "id": "ECOR1041", "term": 8 },
+        { "id": "ECOR1043", "term": 8 },
+        { "id": "ECOR1042", "term": 9 },
+        { "id": "ECOR1044", "term": 9 }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Architectural Conservation & Sustainability Engineering",
+      "requiredCourses": [
+        { "id": "MATH1004", "term": 1 },
+        { "id": "ECOR1045", "term": 8 },
+        { "id": "ECOR1047", "term": 8 },
+        { "id": "ECOR1046", "term": 9 },
+        { "id": "ECOR1048", "term": 9 },
+        { "id": "ECOR1055", "term": 1 },
+        { "id": "MATH1104", "term": 2 },
+        { "id": "CHEM1101", "term": 1 },
+        { "id": "PHYS1004", "term": 2 },
+        { "id": "ECOR1041", "term": 6 },
+        { "id": "ECOR1043", "term": 6 },
+        { "id": "ECOR1042", "term": 7 },
+        { "id": "ECOR1044", "term": 7 },
+        { "id": "ARCH1000", "term": 1 }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Biomedical Engineering",
+      "requiredCourses": [
+        { "id": "MATH1004", "term": 1 },
+        { "id": "MATH1104", "term": 2 },
+        { "id": "PHYS1004", "term": 2 },
+        { "id": "ECOR1045", "term": 8 },
+        { "id": "ECOR1047", "term": 8 },
+        { "id": "ECOR1046", "term": 9 },
+        { "id": "ECOR1048", "term": 9 },
+        { "id": "ECOR1055", "term": 1 },
+        { "id": "ECOR1041", "term": 6 },
+        { "id": "ECOR1043", "term": 6 },
+        { "id": "ECOR1042", "term": 7 },
+        { "id": "ECOR1044", "term": 7 },
+        { "id": "CHEM1001", "term": 1 },
+        { "id": "CHEM1002", "term": 2}
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Civil Engineering",
+      "requiredCourses": [
+        { "id": "MATH1004", "term": 1 },
+        { "id": "MATH1104", "term": 2 },
+        { "id": "CHEM1101", "term": 1 },
+        { "id": "PHYS1004", "term": 2 },
+        { "id": "ERTH2404", "term": 2 },
+        { "id": "ECOR1045", "term": 6 },
+        { "id": "ECOR1047", "term": 6 },
+        { "id": "ECOR1046", "term": 7 },
+        { "id": "ECOR1048", "term": 7 },
+        { "id": "ECOR1055", "term": 1 },
+        { "id": "ECOR1041", "term": 8 },
+        { "id": "ECOR1043", "term": 8 },
+        { "id": "ECOR1042", "term": 9 },
+        { "id": "ECOR1044", "term": 9 }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Communications Engineering",
+      "requiredCourses": [
+        { "id": "MATH1004", "term": 1 },
+        { "id": "MATH1104", "term": 2 },
+        { "id": "CHEM1101", "term": 1 },
+        { "id": "PHYS1004", "term": 2 },
+        { "id": "ECOR1045", "term": 8 },
+        { "id": "ECOR1047", "term": 8 },
+        { "id": "ECOR1046", "term": 9 },
+        { "id": "ECOR1048", "term": 9 },
+        { "id": "ECOR1055", "term": 1 },
+        { "id": "ECOR1041", "term": 6 },
+        { "id": "ECOR1043", "term": 6 },
+        { "id": "ECOR1042", "term": 7 },
+        { "id": "ECOR1044", "term": 7 }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Computer Systems Engineering",
+      "requiredCourses": [
+        { "id": "MATH1004", "term": 1 },
+        { "id": "MATH1104", "term": 2 },
+        { "id": "CHEM1101", "term": 1 },
+        { "id": "PHYS1004", "term": 2 },
+        { "id": "ECOR1045", "term": 8 },
+        { "id": "ECOR1047", "term": 8 },
+        { "id": "ECOR1046", "term": 9 },
+        { "id": "ECOR1048", "term": 9 },
+        { "id": "ECOR1055", "term": 1 },
+        { "id": "ECOR1041", "term": 6 },
+        { "id": "ECOR1043", "term": 6 },
+        { "id": "ECOR1042", "term": 7 },
+        { "id": "ECOR1044", "term": 7 }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Electrical Engineering",
+      "requiredCourses": [
+        { "id": "MATH1004", "term": 1 },
+        { "id": "MATH1104", "term": 2 },
+        { "id": "CHEM1101", "term": 2 },
+        { "id": "PHYS1004", "term": 2 },
+        { "id": "ECOR1045", "term": 6 },
+        { "id": "ECOR1047", "term": 6 },
+        { "id": "ECOR1046", "term": 7 },
+        { "id": "ECOR1048", "term": 7 },
+        { "id": "ECOR1055", "term": 1 },
+        { "id": "ECOR1041", "term": 8 },
+        { "id": "ECOR1043", "term": 8 },
+        { "id": "ECOR1042", "term": 9 },
+        { "id": "ECOR1044", "term": 9 }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Engineering Physics",
+      "requiredCourses": [
+        { "id": "MATH1004", "term": 1 },
+        { "id": "MATH1104", "term": 2 },
+        { "id": "CHEM1101", "term": 1 },
+        { "id": "PHYS1001", "term": 1 },
+        { "id": "PHYS1002", "term": 2},
+        { "id": "ECOR1045", "term": 8 },
+        { "id": "ECOR1047", "term": 8 },
+        { "id": "ECOR1046", "term": 9 },
+        { "id": "ECOR1048", "term": 9 },
+        { "id": "ECOR1055", "term": 1 },
+        { "id": "ECOR1041", "term": 6 },
+        { "id": "ECOR1043", "term": 6 },
+        { "id": "ECOR1042", "term": 7 },
+        { "id": "ECOR1044", "term": 7 }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Environmental Engineering",
+      "requiredCourses": [
+        { "id": "MATH1004", "term": 1 },
+        { "id": "MATH1104", "term": 2 },
+        { "id": "CHEM1001", "term": 1 },
+        { "id": "CHEM1002", "term": 2 },
+        { "id": "PHYS1004", "term": 2},
+        { "id": "ECOR1045", "term": 8 },
+        { "id": "ECOR1047", "term": 8 },
+        { "id": "ECOR1046", "term": 9 },
+        { "id": "ECOR1048", "term": 9 },
+        { "id": "ECOR1055", "term": 1 },
+        { "id": "ECOR1041", "term": 6 },
+        { "id": "ECOR1043", "term": 6 },
+        { "id": "ECOR1042", "term": 7 },
+        { "id": "ECOR1044", "term": 7 }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Mechanical Engineering",
+      "requiredCourses": [
+        { "id": "MATH1004", "term": 1 },
+        { "id": "MATH1104", "term": 2 },
+        { "id": "CHEM1101", "term": 2 },
+        { "id": "PHYS1004", "term": 2 },
+        { "id": "ECOR1045", "term": 8 },
+        { "id": "ECOR1047", "term": 8 },
+        { "id": "ECOR1046", "term": 9 },
+        { "id": "ECOR1048", "term": 9 },
+        { "id": "ECOR1055", "term": 1 },
+        { "id": "ECOR1041", "term": 6 },
+        { "id": "ECOR1043", "term": 6 },
+        { "id": "ECOR1042", "term": 7 },
+        { "id": "ECOR1044", "term": 7 }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Software Engineering",
+      "requiredCourses": [
+        { "id": "MATH1004", "term": 1 },
+        { "id": "CHEM1101", "term": 1},
+        { "id": "ECOR1045", "term": 6 },
+        { "id": "ECOR1047", "term": 6 },
+        { "id": "ECOR1041", "term": 8 },
+        { "id": "ECOR1043", "term": 8 },
+        { "id": "ECOR1055", "term": 1 },
+        { "id": "MATH1104", "term": 2 },
+        { "id": "PHYS1004", "term": 2 },
+        { "id": "ECOR1046", "term": 7 },
+        { "id": "ECOR1048", "term": 7 },
+        { "id": "ECOR1042", "term": 9 },
+        { "id": "ECOR1044", "term": 9 }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Sustainable & Renewable Energy Engineering",
+      "requiredCourses": [
+        { "id": "MATH1004", "term": 1 },
+        { "id": "MATH1104", "term": 2 },
+        { "id": "CHEM1101", "term": 2 },
+        { "id": "PHYS1004", "term": 2 },
+        { "id": "ECOR1045", "term": 8 },
+        { "id": "ECOR1047", "term": 8 },
+        { "id": "ECOR1046", "term": 9 },
+        { "id": "ECOR1048", "term": 9 },
+        { "id": "ECOR1055", "term": 1 },
+        { "id": "ECOR1041", "term": 6 },
+        { "id": "ECOR1043", "term": 6 },
+        { "id": "ECOR1042", "term": 7 },
+        { "id": "ECOR1044", "term": 7 }
+      ]
+    }
+]
+  

@@ -2,9 +2,14 @@ const express = require('express');
 const path = require('path');
 const cors = require('cors');
 const { Pool } = require('pg');
+const { storeData } = require('./storeData');
+
+const FairScheduler = require('./services/scheduler');
+const { optimizeSchedules } = require('./services/capacityOptimizer');
+const programs = require('./data/programs');
+const e = require('express');
 
 const app = express();
-
 
 app.use(cors());
 app.use(express.json({ limit: "50mb" }));
@@ -14,189 +19,298 @@ const pool = new Pool({
   connectionString: process.env.DATABASE_URL || "postgresql://ygtnoobqsg:sysc4907-2425-capstone@capstone-2025-server-2.postgres.database.azure.com:5432/postgres?sslmode=require"
 });
 
-const upsertCourse = async (course) => {
-  const courseID = course.CRSE.trim();
-  const courseName = course.NAME.trim();
-  const semester = parseInt(course.TERM, 10);
-  const hasLab = false;
-  const hasTut = false;
-  const courseType = 1;
+const testProgramNames = ["Aerospace Engineering", "Software Engineering"];
+const filteredPrograms = programs.filter(program => testProgramNames.includes(program.name));
 
-  await pool.query(
-    `INSERT INTO Courses (Course_ID, Course_Name, Semester, Has_Lab, Has_Tutorial, Course_Type)
-     VALUES ($1, $2, $3, $4, $5, $6)
-     ON CONFLICT (Course_ID) DO NOTHING`,
-    [courseID, courseName, semester, hasLab, hasTut, courseType]
-  );
-  return courseID;
-};
+// const seedDaysTable = async () => {
+//   const seedQuery = `
+//     INSERT INTO Days (Day_ID, Day) VALUES
+//       ('M', 'Monday'),
+//       ('T', 'Tuesday'),
+//       ('W', 'Wednesday'),
+//       ('R', 'Thursday'),
+//       ('F', 'Friday')
+//     ON CONFLICT (Day_ID) DO NOTHING;
+//   `;
+//   try {
+//     await pool.query(seedQuery);
+//     console.log("Days table seeded successfully.");
+//   } catch (err) {
+//     console.error("Error seeding Days table:", err);
+//   }
+// };
 
-const updateCourseFlag = async (courseID, flagColumn) => {
-  await pool.query(
-    `UPDATE Courses SET ${flagColumn} = true WHERE Course_ID = $1`,
-    [courseID]
-  );
-};
+// const seedProgramsTable = async () => {
+//   const seedQuery = `
+//     INSERT INTO Programs (Program_Name, Num_Students, Num_Blocks_20h, Num_Blocks_10h) VALUES
+//       ('Aerospace Engineering', 0, 0, 0),
+//       ('Architectural Conservation and Sustainability Engineering', 0, 0, 0),
+//       ('Biomedical Engineering', 0, 0, 0),
+//       ('Civil Engineering', 0, 0, 0),
+//       ('Communications Engineering', 0, 0, 0),
+//       ('Computer Systems Engineering', 0, 0, 0),
+//       ('Electrical Engineering', 0, 0, 0),
+//       ('Environmental Engineering', 0, 0, 0),
+//       ('Mechanical Engineering', 0, 0, 0),
+//       ('Engineering Physics', 0, 0, 0),
+//       ('Sustainable and Renewable Engineering', 0, 0, 0),
+//       ('Software Engineering', 0, 0, 0)
+//     ON CONFLICT DO NOTHING;
+//   `;
+//   try{
+//     await pool.query(seedQuery);
+//     console.log("Programs table seeded successfully.");
+//   } catch (err) {
+//     console.error("Error seeding Programs table:", err);
+//   }
+// };
 
-const insertLectureSection = async (courseID, course) => {
-  const sectionID = courseID + course.SEQ.trim();
-  await pool.query(
-    `INSERT INTO Course_Sections (Section_ID, FK_Course_ID, FK_Days, Start_Time, End_Time, Capacity)
-     VALUES ($1, $2, $3, $4, $5, $6)
-     ON CONFLICT (Section_ID) DO NOTHING`,
-    [
-      sectionID,
-      courseID,
-      course.DAYS.trim(),
-      parseInt(course.START_TIME, 10),
-      parseInt(course.END_TIME, 10),
-      parseInt(course.CAP, 10)
-    ]
-  );
-};
-
-const ensureLabRecord = async (courseID) => {
-  const labRes = await pool.query(
-    "SELECT Lab_ID FROM Labs WHERE FK_COURSE_ID = $1",
-    [courseID]
-  );
-  if (labRes.rows.length > 0){
-    return labRes.rows[0].lab_id;
-  } else {
-    const insertRes = await pool.query(
-      "INSERT INTO Labs (FK_Course_ID) VALUES ($1) RETURNING Lab_ID",
-      [courseID]
-    );
-    return insertRes.rows[0].lab_id;
+function formatTime(timeStr){
+  if (timeStr.includes(':')){
+    return timeStr;
   }
-};
-
-const insertLabSection = async (courseID, course) => {
-  const labId = await ensureLabRecord(courseID);
-  await pool.query(
-    `INSERT INTO Lab_Sections (FK_Lab_ID, Section_Name, FK_Days, Start_Time, End_Time, Capacity)
-     VALUES ($1, $2, $3, $4, $5, $6)
-     ON CONFLICT DO NOTHING`,
-    [
-      labId,
-      course.SEQ.trim(), // Use SEQ as section name
-      course.DAYS.trim(),
-      parseInt(course.START_TIME, 10),
-      parseInt(course.END_TIME, 10),
-      parseInt(course.CAP, 10)
-    ]
-  );
-};
-
-const ensureTutorialRecord = async (courseID) => {
-  const tutRes = await pool.query(
-    "SELECT Tutorial_ID FROM Tutorials WHERE FK_COURSE_ID = $1",
-    [courseID]
-  );
-  if(tutRes.rows.length > 0){
-    return tutRes.rows[0].tutorial_id;
-  } else {
-    const insertRes = await pool.query(
-      "INSERT INTO Tutorials (FK_Course_ID) VALUES ($1) RETURNING Tutorial_ID",
-      [courseID]
-    );
-    return insertRes.rows[0].tutorial_id;
+  const digits = timeStr.replace(/\D/g, '');
+  const padded = digits.length === 3 ? '0' + digits : digits;
+  if(padded.length === 4){
+    return padded.slice(0, 2) + ':' + padded.slice(2);
   }
-};
+  return timeStr;
+}
 
-const insertTutorialSection = async (courseID, course) => {
-  const tutId = await ensureTutorialRecord(courseID);
-  await pool.query(
-    `INSERT INTO Tutorial_Sections (FK_Tutorial_ID, Section_Name, FK_Days, Start_Time, End_Time, Capacity)
-     VALUES ($1, $2, $3, $4, $5, $6)
-     ON CONFLICT DO NOTHING`,
-    [
-      tutId,
-      course.SEQ.trim(),
-      course.DAYS.trim(),
-      parseInt(course.START_TIME, 10),
-      parseInt(course.END_TIME, 10),
-      parseInt(course.CAP, 10)
-    ]
-  );
-};
+function mapDayCodes(dayStr){
+  const mapping = { M: "Monday", T: "Tuesday", W: "Wednesday", R: "Thursday", F: "Friday"};
+  return dayStr.split('').map(letter => mapping[letter] || letter);
+}
 
-app.post('/api/upload-csv', async (req, res) => {
-  const { students, courses } = req.body;
-  try{
-    for(let course of courses) {
-      const instrType = course.INSTR_TYPE.trim().toUpperCase();
-      const courseID = course.CRSE.trim();
+function assignBestSchedulesToStudents(students, optimizerAssignment, programs){
+  const fallAssignments = {};
+  const winterAssignments = {};
 
-      if(instrType === "LEC"){
-        await upsertCourse(course);
-        await insertLectureSection(courseID, course);
-      } else if (instrType === "LAB"){
-        await updateCourseFlag(courseID, "Has_Lab");
-        await insertLabSection(courseID, course);
-      } else if (instrType === "TUT") {
-        await updateCourseFlag(courseID, "Has_Tutorial");
-        await insertTutorialSection(courseID, course);
-      } else {
-        console.log(`Skipping unknown INSTR_TYPE: ${instrType}`);
+  for(const [key, assignObj] of optimizerAssignment.entries()){
+    const { program, season } = assignObj;
+    if(season === 'fall'){
+      if(!fallAssignments[program]) fallAssignments[program] = [];
+      fallAssignments[program].push(assignObj);
+    } else if (season === 'winter'){
+      if(!winterAssignments[program]) winterAssignments[program] = [];
+      winterAssignments[program].push(assignObj);
+    }
+  }
+
+  for(const prog in fallAssignments){
+    fallAssignments[prog].sort((a, b) => b.rankScore - a.rankScore);
+  }
+  for(const prog in winterAssignments){
+    winterAssignments[prog].sort((a, b) => b.rankScore - a.rankScore);
+  }
+
+  const programNameToId = {};
+  programs.forEach(program => {
+    programNameToId[program.name] = program.id;
+  });
+
+  const studentAssignments = [];
+  students.forEach(student => {
+    const programName = student.Program || student.program;
+    const programId = programNameToId[programName];
+    let fallSchedule = null;
+    let winterSchedule = null;
+
+    if(programId){
+      if(fallAssignments[programId] && fallAssignments[programId].length > 0){
+        for(const assignObj of fallAssignments[programId]){
+          if(assignObj.count > 0){
+            fallSchedule = assignObj.schedule;
+            assignObj.count--;
+            break;
+          }
+        }
+      }
+      if(winterAssignments[programId] && winterAssignments[programId].length > 0){
+        for(const assignObj of winterAssignments[programId]){
+          if(assignObj.count > 0){
+            winterSchedule = assignObj.schedule;
+            assignObj.count--;
+            break;
+          }
+        }
       }
     }
-    for (let student of students) {
-      await pool.query(
-        `INSERT INTO Students (Email, FK_Program_ID, FK_Block_ID, Year)
-         VALUES ($1, $2, $3, $4)
-         ON CONFLICT (Email) DO NOTHING`,
-        [
-          student.Email,
-          student.FK_Program_ID,
-          student.FK_Block_ID,
-          student.Year
-        ]
-      );
+    if(fallSchedule || winterSchedule){
+      studentAssignments.push({
+        student,
+        fallSchedule,
+        winterSchedule
+      });
+    } else {
+      studentAssignments.push({
+        student,
+        fallSchedule: null,
+        winterSchedule: null,
+        error: "Program not found or no schedules generated"
+      });
+    }
+  });
+  return studentAssignments;
+}
+
+function assignBlocks(studentAssignments){
+  const groups = {};
+  studentAssignments.forEach(assign => {
+    const program = assign.student.Program || assign.student.program;
+    if(!groups[program]){
+      groups[program] = [];
+    }
+    groups[program].push(assign);
+  });
+
+  const blocksInfo = [];
+
+  for(const program in groups){
+    const group = groups[program];
+    let blockNumber = 1;
+    while(group.length > 0){
+      let blockSize;
+      if(group.length >= 20){
+        blockSize = 20;
+      } else if (group.length >= 10){
+        blockSize = 10;
+      } else {
+        blockSize = group.length;
+      }
+
+      const blockAssignments = group.splice(0, blockSize);
+      const blockKey = program + "-" + blockNumber;
+      const isCompleted = (blockSize === 10 || blockSize === 20);
+
+      blocksInfo.push({
+        program: program,
+        blockKey: blockKey,
+        numStudents: blockSize,
+        isCompleted: isCompleted
+      });
+
+      blockAssignments.forEach(assign => {
+        assign.blockKey = blockKey;
+      });
+      blockNumber++;
+    }
+  }
+  return { studentAssignments, blocksInfo };
+}
+
+app.post('/api/generate-schedules', async (req, res) => {
+  try {
+    const { students, courses } = req.body;
+
+    const coursesObj = {};
+    courses.forEach(row => {
+      const code = row.CRSE.trim();
+      if(!coursesObj[code]){
+        coursesObj[code] = {
+          code,
+          sections: []
+        };
+      }
+
+      let type = row.INSTR_TYPE.trim().toLowerCase();
+      if(type === 'lec') {
+        type = 'lecture';
+      }
+      const section = {
+        id: code + row.SEQ.trim(),
+        type: type,
+        capacity: parseInt(row.CAP, 10),
+        time: {
+          days: mapDayCodes(row.DAYS.trim()),
+          raw: row.DAYS.trim(),
+          start: formatTime(row.START_TIME.trim()),
+          end: formatTime(row.END_TIME.trim())
+        },
+        term: parseInt(row.TERM, 10),
+        course: { code }
+      };
+      coursesObj[code].sections.push(section);
+    });
+
+    Object.values(coursesObj).forEach(course => {
+      course.sections.forEach(section => {
+        if(section.type === 'lecture'){
+          section.linkedLabs = [];
+          section.linkedTutorials = [];
+        }
+      });
+
+      course.sections.forEach(section => {
+        if(section.type === 'lab'){
+          course.sections.forEach(candidate => {
+            if(candidate.type === 'lecture' && section.id.startsWith(candidate.id)){
+              candidate.linkedLabs.push(section.id);
+            }
+          });
+        } else if (section.type === 'tut' || section.type === 'tutorial'){
+          course.sections.forEach(candidate => {
+            if(candidate.type === 'lecture' && section.id.startsWith(candidate.id)){
+              candidate.linkedTutorials.push(section.id);
+            }
+          });
+        }
+      });
+    });
+
+    console.log("Parsed Courses Summary:");
+    Object.entries(coursesObj).forEach(([code, course]) => {
+      console.log(`- ${code}: ${course.sections.length} section(s)`);
+    });
+
+    const seasons = ['fall', 'winter'];
+    const allResults = {};
+    for (const season of seasons) {
+      const scheduler = new FairScheduler(filteredPrograms, coursesObj, season);
+      allResults[season] = scheduler.generateSchedules();
     }
 
-    res.status(200).json({ message: "CSV data inserted successfully" });
+    const scheduleSets = {};
+    for(const season of seasons){
+      const seasonSchedules = Object.fromEntries(allResults[season]);
+      for(const [program, schedulesObj] of Object.entries(seasonSchedules)){
+        if(!scheduleSets[program]) {
+          scheduleSets[program] = {};
+        }
+        scheduleSets[program][season] = schedulesObj[season];
+      }
+    }
+
+    console.log("Schedule Summary by Program and Season:");
+    Object.entries(scheduleSets).forEach(([program, seasonObj]) => {
+      console.log(`Program ${program}:`);
+      Object.entries(seasonObj).forEach(([season, schedules]) => {
+        console.log(` ${season} - ${schedules.length} schedule(s)`);
+      });
+    });
+
+    const { assignment, remainingCapacities, summary } = optimizeSchedules(scheduleSets, coursesObj);
+
+    const studentAssignments = assignBestSchedulesToStudents(students, assignment, filteredPrograms);
+    console.log("Student Assignments before block grouping:");
+    console.log(JSON.stringify(studentAssignments, null, 2));
+
+    const { studentAssignments: updatedAssignments, blocksInfo } = assignBlocks(studentAssignments);
+
+    const detailedOutput = {
+      coursesObj, scheduleSets, assignment, remainingCapacities, summary, studentAssignments: updatedAssignments, blocksInfo
+    };
+
+    conjsole.log("Detailed output with block info:", JSON.stringify(detailedOutput, null, 2));
+
+    await storeData(detailedOutput);
+
+    res.status(200).json(detailedOutput);
   } catch (err) {
-    console.error("Error inserting CSV data", err);
+    console.error("Error generating schedules", err);
     res.status(500).json({ error: err.message });
   }
 });
-
-
-//       await pool.query(
-//         `INSERT INTO Courses (Course_ID, Course_Name, Semester, Has_Lab, Has_Tutorial, Course_Type)
-//          VALUES ($1, $2, $3, $4, $5, $6)
-//          ON CONFLICT (Course_ID) DO NOTHING`,
-//         [
-//           course.Course_ID,
-//           course.Course_Name,
-//           course.Semester,
-//           course.Has_Lab,
-//           course.Has_Tutorial,
-//           course.Course_Type
-//         ]
-//       );
-//     }
-
-//     for(let student of students){
-//       await pool.query(
-//         `INSERT INTO Students (Email, FK_Program_ID, FK_Block_ID, Year)
-//          VALUES ($1, $2, $3, $4)
-//          ON CONFLICT (Email) DO NOTHING`,
-//         [
-//           student.Email,
-//           student.FK_Program_ID,
-//           student.FK_Block_ID,
-//           student.Year
-//         ]
-//       );
-//     }
-//     res.status(200).json({ message: "CSV data inserted successfully" });
-//   } catch(err){
-//     console.error("Error inserting CSV data", err);
-//     res.status(500).json({ error: err.message });
-//   }
-// });
 
 if (process.env.NODE_ENV === 'production') {
   app.use(express.static(path.join(__dirname, '../client/build')));
@@ -206,6 +320,17 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+const startServer = async () => {
+  try {
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+  });
+  
+  } catch (err) {
+    console.error("Error seeding Days table:", err);
+    process.exit(1);
+  }
+};
+
+startServer();
+  

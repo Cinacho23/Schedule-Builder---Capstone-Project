@@ -42,6 +42,14 @@ function isCourseValid(course) {
     if(courseA.code === courseB.code){
         return 1;
     }
+
+    if ((courseA.term == 6 && courseB.term === 7) || (courseA.term === 7 && courseB.term === 6)){
+      return 1;
+    }
+
+    if((courseA.term === 8 && courseB.term === 9) || (courseA.term === 9 && courseB.term === 8)){
+      return 1;
+    }
   
     // If they do not share any days, there is no conflict.
     if (!haveCommonDays(courseA.days, courseB.days)) {

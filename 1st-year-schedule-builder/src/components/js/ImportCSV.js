@@ -18,7 +18,7 @@ const ImportCSV = () => {
     const reader = new FileReader();
     reader.onload = ({ target }) => {
       const parsed = Papa.parse(target.result, { header: true });
-      setStudentData(target); // Store raw CSV text
+      setStudentData(parsed.data); // Store raw CSV text
     };
     reader.readAsText(file);
   };
@@ -41,7 +41,7 @@ const ImportCSV = () => {
       return;
     }
     try{
-      const response = await fetch("http://localhost:3001/api/upload-csv", {
+      const response = await fetch("http://localhost:3001/api/generate-schedules", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
