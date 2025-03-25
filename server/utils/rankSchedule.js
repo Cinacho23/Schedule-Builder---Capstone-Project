@@ -1,5 +1,8 @@
+module.exports = {getDayDurations, calculateTimeDifferences, checkLargeGaps, convertTimeToMinutes, findEarliestAndLatestTimes, groupCoursesByDay, rankSchedule};
+
+
 function rankSchedule(schedule) {
-    let rankScore = 100;
+    let rankScore = 100; //consider a larger value, we don't want -ve values.
     const dayDurations = getDayDurations(schedule);
     const timeDifferences = calculateTimeDifferences(schedule); // Get the time differences between days
 
@@ -18,7 +21,8 @@ function rankSchedule(schedule) {
         }
     });
 
-    //Criteria 3: Apply penalties on large gaps between classes?
+    //Criteria 3: Apply penalties on large gaps between classes
+    rankScore += checkLargeGaps(schedule);
 
     return rankScore;
 }
@@ -64,33 +68,37 @@ function calculateTimeDifferences(schedule) {
     const timeResults = findEarliestAndLatestTimes(schedule);
     const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
     const timeDifferences = [];
-    
-    // Loop through each consecutive pair of days
+
     for (let i = 0; i < days.length - 1; i++) {
         const currentDay = days[i];
         const nextDay = days[i + 1];
-        
+
         const latestTime = timeResults[currentDay].latest;
         const earliestTime = timeResults[nextDay].earliest;
 
-        // Convert times to minutes for comparison
+        // Handle missing classes on a day
+        if (latestTime === null || earliestTime === null) {
+            timeDifferences.push(1439); // Full day difference (24 hours minus 1 minute)
+            continue;
+        }
+
+        // Convert times to minutes
         const latestTimeMinutes = convertTimeToMinutes(latestTime);
         const earliestTimeMinutes = convertTimeToMinutes(earliestTime);
 
-        // Calculate the time remaining in the current day (from latest time to 11:59 PM)
+        // Calculate time difference
         const remainingMinutesInCurrentDay = 1439 - latestTimeMinutes;
-
-        // Calculate the total time difference by adding remaining minutes of the current day and the earliest time of the next day
         const timeDifference = remainingMinutesInCurrentDay + earliestTimeMinutes;
-        
-        //console.log(`Time difference between ${currentDay} and ${nextDay}: ${timeDifference} minutes`);
 
-        // Store the result in the timeDifferences array
         timeDifferences.push(timeDifference);
+
+
     }
+
 
     return timeDifferences;
 }
+
 
 
        
@@ -99,9 +107,8 @@ function findEarliestAndLatestTimes(schedule) {
     const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
     const result = {};
 
-    // Initialize the result object with extreme times
     days.forEach(day => {
-        result[day] = { earliest: "23:59", latest: "00:00" };
+        result[day] = { earliest: null, latest: null };
     });
 
     schedule.forEach(course => {
@@ -109,13 +116,11 @@ function findEarliestAndLatestTimes(schedule) {
             const startTime = course.start_time;
             const endTime = course.end_time;
 
-            // Update earliest start time
-            if (startTime < result[day].earliest) {
+            if (result[day].earliest === null || startTime < result[day].earliest) {
                 result[day].earliest = startTime;
             }
 
-            // Update latest end time
-            if (endTime > result[day].latest) {
+            if (result[day].latest === null || endTime > result[day].latest) {
                 result[day].latest = endTime;
             }
         });
@@ -126,10 +131,60 @@ function findEarliestAndLatestTimes(schedule) {
 
 
 
-// Function to convert time in HH:MM format to minutes
+
 function convertTimeToMinutes(time) {
+    if(!time) return null;
     const [hours, minutes] = time.split(":").map(num => parseInt(num, 10));
+
+    // Validate hours and minutes are integers and within valid ranges
+    if (
+        isNaN(hours) || isNaN(minutes) ||
+        !Number.isInteger(hours) || !Number.isInteger(minutes) ||
+        hours < 0 || hours > 23 ||
+        minutes < 0 || minutes > 59
+    ) {
+        return null; // Return null for invalid times
+    }
+
     return (hours * 60) + minutes;
+}
+
+function groupCoursesByDay(schedule) {
+    const coursesByDay = {};
+
+    schedule.forEach(course => {
+        course.days.forEach(day => {
+            if (!coursesByDay[day]) {
+                coursesByDay[day] = [];
+            }
+            coursesByDay[day].push(course);
+        });
+    });
+
+    return coursesByDay;
+}
+
+function checkLargeGaps(schedule) {
+    let gapPenalty = 0;
+    const groupedCourses = groupCoursesByDay(schedule);
+
+    Object.entries(groupedCourses).forEach(([day, courses]) => {
+        // Sort courses by start_time
+        courses.sort((a, b) => a.start_time.localeCompare(b.start_time));
+
+        for (let i = 0; i < courses.length - 1; i++) {
+            const currentEndTime = parseInt(courses[i].end_time.split(":")[0]) * 60 + parseInt(courses[i].end_time.split(":")[1]);
+            const nextStartTime = parseInt(courses[i + 1].start_time.split(":")[0]) * 60 + parseInt(courses[i + 1].start_time.split(":")[1]);
+
+            const gap = nextStartTime - currentEndTime;
+
+            if (gap > 180) {
+                gapPenalty -= 5; // Reduce score for large gaps
+            }
+        }
+    });
+
+    return gapPenalty;
 }
 
 // Sample Schedule
@@ -145,56 +200,31 @@ const sampleSchedule = [
 //console.log(findEarliestAndLatestTimes(sampleSchedule));
 
 // Example usage
-console.log(rankSchedule(sampleSchedule));
-console.log(getDayDurations(sampleSchedule));
+//console.log(rankSchedule(sampleSchedule));
+//console.log(getDayDurations(sampleSchedule));
+
+console.log(groupCoursesByDay(sampleSchedule));
+
+const sampleSchedule2 = [
+    { code: "MATH1004A", days: ["Monday", "Wednesday"], start_time: "10:05", end_time: "11:35" },
+    { code: "PHYS1001B", days: ["Tuesday", "Thursday"], start_time: "08:30", end_time: "10:00" },
+    { code: "COMP1405A", days: ["Wednesday", "Friday"], start_time: "13:00", end_time: "14:30" },
+    { code: "CHEM1101A", days: ["Tuesday", "Thursday"], start_time: "11:35", end_time: "13:00" },
+    { code: "ECOR1051A", days: ["Friday"], start_time: "08:30", end_time: "10:00" },
+    { code: "ELEC2501B", days: ["Tuesday", "Thursday"], start_time: "17:00", end_time: "18:30" } // Large gap on Tuesday (13:00 to 17:00)
+];
+
+console.log(rankSchedule(sampleSchedule2));
+
+const schedule = [
+    { days: ["Monday"], start_time: "08:00", end_time: "09:00" },
+    { days: ["Monday"], start_time: "14:00", end_time: "15:00" }, // 5-hour gap
+];
+
+console.log(rankSchedule(schedule));
 
 
 
 
 
-// const longSchedule = [
-//     {code: "MATH1004A", days: ["Monday", "Wednesday"], start_time: "08:00", end_time: "10:30"},
-//     {code: "PHYS1001B", days: ["Tuesday", "Thursday"], start_time: "09:00", end_time: "11:30"},
-//     {code: "COMP1405A", days: ["Wednesday", "Friday"], start_time: "13:30", end_time: "16:00"},
-//     {code: "CHEM1101A", days: ["Monday", "Friday"], start_time: "10:00", end_time: "13:15"},
-//     {code: "ECOR1051A", days: ["Tuesday", "Thursday"], start_time: "14:00", end_time: "16:30"},
-//     {code: "ELEC2501B", days: ["Monday", "Thursday"], start_time: "16:30", end_time: "19:00"}];
-
-// console.log("Rank Score for Long Schedule:", rankSchedule(longSchedule));
-
-// console.log("Rank Score:", rankSchedule(sampleSchedule));
-
-// const shortSchedule = [
-//     {
-//         code: "MATH1004A",
-//         days: ["Monday"],
-//         start_time: "08:00",
-//         end_time: "09:30"
-//     },
-//     {
-//         code: "PHYS1001B",
-//         days: ["Tuesday"],
-//         start_time: "07:45",
-//         end_time: "09:15"
-//     }
-// ];
-
-// console.log("Rank Score for Short Schedule:", rankSchedule(shortSchedule));
-
-// const shortGapSchedule = [
-//     {
-//         code: "MATH1004A",
-//         days: ["Monday"],
-//         start_time: "18:30",
-//         end_time: "20:30"
-//     },
-//     {
-//         code: "PHYS1001B",
-//         days: ["Tuesday"],
-//         start_time: "06:30",
-//         end_time: "08:00"
-//     }
-// ];
-
-// console.log("Rank Score for Short Gap Schedule:", rankSchedule(shortGapSchedule));
 
