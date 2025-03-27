@@ -111,6 +111,7 @@ public class DatabaseManager {
                 "    Block_Name VARCHAR(50), " +
                 "    Season VARCHAR(20) NOT NULL, " +
                 "    Num_Students INT, " +
+                "    block_schedule JSON, " +
                 "    FOREIGN KEY (FK_Program_ID) REFERENCES Programs(Program_ID) " +
                 ");",
 

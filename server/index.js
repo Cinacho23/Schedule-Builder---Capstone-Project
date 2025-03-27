@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const { Pool } = require('pg');
 const FairScheduler = require('./services/scheduler');
 const { selectFinalBlocks, assignStudentsToBlocks } = require('./services/blockAssignment');
 const programs = require('./data/programs');
@@ -11,6 +12,10 @@ app.use(cors());
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ extended: true, limit: "50mb" }))
 
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL ||
+  "postgresql://ygtnoobqsg:sysc4907-2425-capstone@capstone-2025-server-2.postgres.database.azure.com:5432/postgres?sslmode=require"
+});
 
 const testProgramNames = ["Aerospace Engineering"];
 const filteredPrograms = programs.filter(program => testProgramNames.includes(program.name));
@@ -153,6 +158,58 @@ app.post('/api/generate-schedules', async (req, res) => {
 
     res.status(200).json({ blocks: finalBlocks, assignments: finalAssignments });
   } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.get("/api/programs", async (req, res) => {
+  try{
+    const result = await pool.query("SELECT program_name FROM programs ORDER BY program_name ASC");
+    const programs = result.rows.map(row => row.program_name);
+    res.json({ programs });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.get("/api/blocks", async(req, res) => {
+  try{
+    const { program } = req.query;
+    if(!program){
+      return res.status(400).json({ error: "Program is required. "});
+    }
+    const result = await pool.query(
+      `SELECT b.season 
+       FROM blocks b
+       JOIN programs p ON b.fk_program_id = p.program_id
+       WHERE p.program_name = $1`,
+      [program]
+    );
+    const blocks = Array.from(new Set(result.rows.map(row => row.season)));
+    res.json({ blocks });
+  } catch(err){
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.get("/api/schedules", async (req, res) => {
+  try{
+    const { program, block } = req.query;
+    if(!program || !block){
+      return res.status(400).json({ error: "Program and block are required. "});
+    }
+    const result = await pool.query(
+      `SELECT block_schedule 
+       FROM blocks b
+       JOIN programs p ON b.fk_program_id = p.program_id
+       WHERE p.program_name = $1 AND b.season = $2`,
+      [program, block]
+    );
+    if(result.rows.length === 0){
+      return res.status(404).json({ error: "No schedule found for the given program and block." });
+    }
+    res.json({ schedule: result.rows[0].block_schedule });
+  } catch (err){
     res.status(500).json({ error: err.message });
   }
 });

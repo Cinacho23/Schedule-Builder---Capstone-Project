@@ -119,16 +119,17 @@ async function storeBlocks(blocks){
       const numStudents = blockData.capacity;
       const blockKey = `${program}-${season}`;
       const query = `
-        INSERT INTO Blocks (FK_Program_ID, Block_Name, Season, Num_Students)
+        INSERT INTO Blocks (FK_Program_ID, Block_Name, Season, Num_Students, block_schedule)
         VALUES (
           (SELECT Program_ID FROM Programs WHERE Program_Name = $1),
           $2,
           $3,
-          $4
+          $4,
+          $5
         )
         RETURNING Block_ID;
       `;
-      const values = [program, blockKey, season, numStudents];
+      const values = [program, blockKey, season, numStudents, JSON.stringify(blockData.schedule)];
       try{
         const res = await pool.query(query, values);
         const blockId = res.rows[0].block_id;
@@ -233,7 +234,7 @@ async function storeData(data){
     console.log("Storing courses...");
     await storeCourses(data.courses);
     console.log("Courses stored successfully.");
-    
+
     const studentMap = {};
     data.assignments.forEach(assignment => {
       const s = assignment.student;
