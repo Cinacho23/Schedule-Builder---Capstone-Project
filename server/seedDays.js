@@ -15,9 +15,7 @@ async function seedDays() {
       ('F', 'Friday'),
       ('MW', 'Monday & Wednesday'),
       ('TR', 'Tuesday & Thursday'),
-      ('WF', 'Wednesday & Friday'),
-      ('MWF', 'Monday, Wednesday & Friday'),
-      ('TRF', 'Tuesday, Thursday & Friday')
+      ('WF', 'Wednesday & Friday')
     ON CONFLICT (Day_ID) DO NOTHING;
   `;
   try {

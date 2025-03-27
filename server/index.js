@@ -214,6 +214,27 @@ app.get("/api/schedules", async (req, res) => {
   }
 });
 
+app.post("/api/reset", async (req, res) => {
+  try{
+    await pool.query(
+      `
+      TRUNCATE TABLE 
+        Students, 
+        Course_Sections, 
+        Lab_Sections, 
+        Tutorial_Sections, 
+        Courses, 
+        Blocks, 
+        Schedules
+      RESTART IDENTITY CASCADE;
+    `
+    );
+    res.json({ message: "Database reset successful." });
+  } catch (err){
+    console.error("Error resetting database:", err);
+    res.status(500).json({ error: err.message });
+  }
+});
 
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
