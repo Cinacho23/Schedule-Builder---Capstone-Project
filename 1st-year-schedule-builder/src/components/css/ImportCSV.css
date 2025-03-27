@@ -42,6 +42,18 @@
   margin-top: -0.5%;
 }
 
+.step-2-import-courses h1,
+.step-2-import-courses h3 {
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium", 
+  "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: white;
+}
+
+.step-2-import-courses h3 {
+  margin-top: -0.5%;
+}
+
 .step-2-import-courses h5 {
   font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
     "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;

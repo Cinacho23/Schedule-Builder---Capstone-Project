@@ -215,7 +215,7 @@ async function storeStudents(students){
         (SELECT Program_ID FROM Programs WHERE Program_Name = $3),
         1
       )
-      ON CONFLICT (Student_ID) DO NOTHING;
+      ON CONFLICT ON CONSTRAINT students_email_key DO NOTHING;
     `;
     const values = [student.Student_ID, student.Email, student.Program || student.program];
     try{
