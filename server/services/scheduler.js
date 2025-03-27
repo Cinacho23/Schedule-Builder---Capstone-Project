@@ -7,6 +7,7 @@ class FairScheduler {
     this.courses = courses;
     this.season = season;
     this.allowedTerms = (season === 'fall') ? [1, 6, 7, 10] : (season === 'winter') ? [2, 8, 9, 10] : [];
+    console.log("Creating FairScheduler with season:", season, "allowedTerms:", this.allowedTerms);
   }
 
   generateSchedules(){
@@ -52,8 +53,6 @@ class FairScheduler {
     }
     return results;
   }
-
-    
 
   generateAllSchedules(reqs, capacity){
     const results = [];
@@ -102,7 +101,7 @@ class FairScheduler {
     backtrack(0, [], capacity);
 
     if(results.length > 0){
-        console.log("Sample schedule generated:", results[0]);
+    //    console.log("Sample schedule generated:", results[0]);
     } else {
         console.warn("No schedules generated for the given requirements.");
     }
@@ -111,11 +110,20 @@ class FairScheduler {
   }
 
   getCourseOptions(course, capacity, requiredTerm){
+   // console.log("Course", course.code, "raw sections:", course.sections);
+  //  console.log("Allowed terms:", this.allowedTerms, "Required term:", requiredTerm);
+  console.log(`\nProcessing course ${course.code} (requiredTerm: ${requiredTerm}, season: ${this.season})`);
+  console.log(`Allowed terms: ${this.allowedTerms}`);
+  console.log("Sections:", course.sections.map(s => 
+    `${s.id} (term ${s.term}, type ${s.type})`
+  ));
+
     const lectures = course.sections.filter(section =>
         (section.type === 'lecture' || section.type === 'lec') &&
         this.allowedTerms.includes(section.term) &&
         (section.term === requiredTerm || section.term === 10)
     );
+   //   console.log(`Filtered lectures:`, lectures.map(l => l.id));
     const options = [];
     for(const lecture of lectures){
         if(!capacity.reserve(lecture.id)) continue;
@@ -157,6 +165,7 @@ class FairScheduler {
         }
         capacity.release(lecture.id);
     }
+ //   console.log(`Options for course ${course.code} (requiredTerm: ${requiredTerm}):`, options);
     return options;
   }
 }

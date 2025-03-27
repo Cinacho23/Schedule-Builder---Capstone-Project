@@ -26,9 +26,9 @@ function hasConflicts(sections) {
       const a = formatForConflictCheck(sections[i]);
       const b = formatForConflictCheck(sections[j]);
       if (checkConflict(a, b) === 0) {
-        console.log(`Conflict: ${sections[i].id} <-> ${sections[j].id}`);
-        console.log(`   ${sections[i].id}: ${a.days.join(',')} ${a.start_time}-${a.end_time} (term ${a.term})`);
-        console.log(`   ${sections[j].id}: ${b.days.join(',')} ${b.start_time}-${b.end_time} (term ${b.term})`);
+        // console.log(`Conflict: ${sections[i].id} <-> ${sections[j].id}`);
+        // console.log(`   ${sections[i].id}: ${a.days.join(',')} ${a.start_time}-${a.end_time} (term ${a.term})`);
+        // console.log(`   ${sections[j].id}: ${b.days.join(',')} ${b.start_time}-${b.end_time} (term ${b.term})`);
         conflictFound = true;
       }
     }

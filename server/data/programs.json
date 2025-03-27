@@ -199,7 +199,7 @@
       "name": "Software Engineering",
       "requiredCourses": [
         { "id": "MATH1004", "term": 1 },
-        { "id": "CHEM1101", "term": 1},
+        { "id": "CHEM1101", "term": 1 },
         { "id": "ECOR1045", "term": 6 },
         { "id": "ECOR1047", "term": 6 },
         { "id": "ECOR1041", "term": 8 },
