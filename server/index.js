@@ -17,7 +17,7 @@ const pool = new Pool({
   "postgresql://ygtnoobqsg:sysc4907-2425-capstone@capstone-2025-server-2.postgres.database.azure.com:5432/postgres?sslmode=require"
 });
 
-const testProgramNames = ["Aerospace Engineering"];
+const testProgramNames = ["Aerospace Engineering", "Software Engineering"];
 const filteredPrograms = programs.filter(program => testProgramNames.includes(program.name));
 
 function formatTime(timeStr){
@@ -179,14 +179,21 @@ app.get("/api/blocks", async(req, res) => {
       return res.status(400).json({ error: "Program is required. "});
     }
     const result = await pool.query(
-      `SELECT b.season 
+      `SELECT b.season, b.variant 
        FROM blocks b
        JOIN programs p ON b.fk_program_id = p.program_id
-       WHERE p.program_name = $1`,
+       WHERE p.program_name = $1
+       ORDER BY b.season, b.variant`,
       [program]
     );
-    const blocks = Array.from(new Set(result.rows.map(row => row.season)));
-    res.json({ blocks });
+    const blocksGrouped = {};
+    result.rows.forEach(row => {
+      if(!blocksGrouped[row.season]){
+        blocksGrouped[row.season] = [];
+      }
+      blocksGrouped[row.season].push(row.variant);
+    });
+    res.json({ blocks: blocksGrouped });
   } catch(err){
     res.status(500).json({ error: err.message });
   }
@@ -194,19 +201,19 @@ app.get("/api/blocks", async(req, res) => {
 
 app.get("/api/schedules", async (req, res) => {
   try{
-    const { program, block } = req.query;
-    if(!program || !block){
-      return res.status(400).json({ error: "Program and block are required. "});
+    const { program, block, variant } = req.query;
+    if(!program || !block || !variant){
+      return res.status(400).json({ error: "Program, block, and variant are required. "});
     }
     const result = await pool.query(
       `SELECT block_schedule 
        FROM blocks b
        JOIN programs p ON b.fk_program_id = p.program_id
-       WHERE p.program_name = $1 AND b.season = $2`,
-      [program, block]
+       WHERE p.program_name = $1 AND b.season = $2 and b.variant = $3`,
+      [program, block, variant]
     );
     if(result.rows.length === 0){
-      return res.status(404).json({ error: "No schedule found for the given program and block." });
+      return res.status(404).json({ error: "No schedule found for the given program, block and variant." });
     }
     res.json({ schedule: result.rows[0].block_schedule });
   } catch (err){

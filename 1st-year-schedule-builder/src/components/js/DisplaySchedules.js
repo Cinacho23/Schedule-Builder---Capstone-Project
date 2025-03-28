@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import "../css/DisplaySchedules.css";
 
 const renderCell = (cell) => {
@@ -48,10 +48,14 @@ const DisplaySchedules = () => {
 
   const [programs, setPrograms] = useState([]);
   const [selectedProgram, setSelectedProgram] = useState("");
-  const [blocks, setBlocks] = useState([]);
+  //const [blocks, setBlocks] = useState([]);
+  const [blocksData, setBlocksData] = useState({});
   const [selectedBlock, setSelectedBlock] = useState("");
+  const [variants, setVariants] = useState([]);
+  const [selectedVariant, setSelectedVariant] = useState("");
 
-  const buildTimetable = (sections) => {
+  const buildTimetable = useCallback(
+  (sections) => {
     const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
     const timetable = timeSlots.map((timeSlot) => {
       const row = { time: timeSlot };
@@ -76,7 +80,7 @@ const DisplaySchedules = () => {
       return row;
     });
     return timetable;
-  }
+  }, [timeSlots]);
 
   useEffect(() => {
     fetch("http://localhost:3001/api/programs")
@@ -95,22 +99,37 @@ const DisplaySchedules = () => {
       fetch(`http://localhost:3001/api/blocks?program=${encodeURIComponent(selectedProgram)}`)
         .then((res) => res.json())
         .then((data) => {
-          setBlocks(data.blocks || []);
-          if(data.blocks && data.blocks.length > 0){
-            setSelectedBlock(data.blocks[0]);
+          const blocksObj = data.blocks && typeof data.blocks === "object" ? data.blocks : {};
+          setBlocksData(blocksObj);
+          const seasonOptions = Object.keys(blocksObj);
+          if(seasonOptions.length > 0){
+            setSelectedBlock(seasonOptions[0]);
           }
         })
         .catch((err) => console.error("Error fetching blocks:", err));
     }
   }, [selectedProgram]);
+  
+  useEffect(() => {
+    if(selectedBlock && blocksData[selectedBlock]){
+      const variantsForSeason = Array.isArray(blocksData[selectedBlock])
+        ? blocksData[selectedBlock]
+        : [];
+      setVariants(variantsForSeason);
+      if(variantsForSeason.length > 0) {
+        setSelectedVariant(variantsForSeason[0]);
+      }
+    }
+  }, [selectedBlock, blocksData]);
 
   useEffect(() => {
-    if(selectedProgram && selectedBlock){
-      fetch(
-        `http://localhost:3001/api/schedules?program=${encodeURIComponent(
-          selectedProgram
-        )}&block=${encodeURIComponent(selectedBlock)}`
-      )
+    if(selectedProgram && selectedBlock && selectedVariant){
+      const url = `http://localhost:3001/api/schedules?program=${encodeURIComponent(
+        selectedProgram
+      )}&block=${encodeURIComponent(selectedBlock)}&variant=${encodeURIComponent(
+        selectedVariant
+      )}`;
+      fetch(url)
         .then((res) => res.json())
         .then((data) => {
           const sections = data.schedule || [];
@@ -119,7 +138,7 @@ const DisplaySchedules = () => {
         })
         .catch((err) => console.error("Error fetching schedule:", err));
     }
-  }, [selectedProgram, selectedBlock]);
+  }, [selectedProgram, selectedBlock, selectedVariant]);
 
   const exportSchedule = () => {
     const jsonSchedule = JSON.stringify(schedule, null, 2);
@@ -157,9 +176,24 @@ const DisplaySchedules = () => {
             value={selectedBlock}
             onChange={(e) => setSelectedBlock(e.target.value)}
         >
-          {blocks.map((block, index) => (
-            <option key={index} value={block}>
-              {block}
+          {Object.keys(blocksData).map((block, index) => (
+              <option key={index} value={block}>
+                {block}
+              </option>
+            ))}
+        </select>
+      </div>
+
+      <div>
+        <label htmlFor="dropdown3">Select Variant:</label>
+        <select
+          id="dropdown3"
+          value={selectedVariant}
+          onChange={(e) => setSelectedVariant(e.target.value)}
+        >
+          {variants.slice(0, 50).map((v, index) => (
+            <option key={index} value={v}>
+              Variant {v}
             </option>
           ))}
         </select>

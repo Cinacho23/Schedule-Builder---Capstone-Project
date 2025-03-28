@@ -4,34 +4,6 @@ const pool = new Pool({
     "postgresql://ygtnoobqsg:sysc4907-2425-capstone@capstone-2025-server-2.postgres.database.azure.com:5432/postgres?sslmode=require"
 });
 
-// async function storeBlocks(blocks){
-//   const blockMap = {};
-//   for (const block of blocks){
-//     const { program, season, numStudents } = block;
-//     const blockKey = `${program}-${season}`;
-//     const query = `
-//       INSERT INTO Blocks (FK_Program_ID, Block_Name, Season, Num_Students)
-//       VALUES (
-//         (SELECT Program_ID FROM Programs WHERE Program_Name = $1),
-//         $2,
-//         $3,
-//         $4
-//       )
-//       RETURNING Block_ID;
-//     `;
-//     const values = [program, blockKey, season, numStudents];
-//     try{
-//       const res = await pool.query(query, values);
-//       const blockId = res.rows[0].block_id;
-//       console.log(`Inserted block ${blockKey} with ID: ${blockId} (Num_Students: ${numStudents})`);
-//       blockMap[blockKey] = blockId;
-//     } catch (err) {
-//       console.error("Error inserting block:", err);
-//       throw err;
-//     }
-//   }
-//   return blockMap;
-//}
 
 async function storeCourses(coursesObj){
   for(const code in coursesObj){
@@ -109,35 +81,40 @@ async function storeCourses(coursesObj){
     }
   }
 }
+
 async function storeBlocks(blocks){
   const blockMap = {};
   for(const program in blocks){
     const programBlocks = blocks[program];
     for(const season in programBlocks){
-      const blockData = programBlocks[season];
-      
-      const numStudents = blockData.capacity;
-      const blockKey = `${program}-${season}`;
-      const query = `
-        INSERT INTO Blocks (FK_Program_ID, Block_Name, Season, Num_Students, block_schedule)
-        VALUES (
-          (SELECT Program_ID FROM Programs WHERE Program_Name = $1),
-          $2,
-          $3,
-          $4,
-          $5
-        )
-        RETURNING Block_ID;
-      `;
-      const values = [program, blockKey, season, numStudents, JSON.stringify(blockData.schedule)];
-      try{
-        const res = await pool.query(query, values);
-        const blockId = res.rows[0].block_id;
-        console.log(`Inserted block ${blockKey} with ID: ${blockId} (Num_Students: ${numStudents})`);
-        blockMap[blockKey] = blockId;
-      } catch(err){
-        console.error("Error inserting block:", err);
-        throw err;
+      const variantArray = programBlocks[season];
+      for(let i = 0; i < variantArray.length; i++){
+        const blockData = variantArray[i];
+        const numStudents = blockData.capacity;
+        const variant = blockData.variant;
+        const blockKey = `${program}-${season}-variant${variant}`;
+        const query = `
+          INSERT INTO Blocks (FK_Program_ID, Block_Name, Season, Num_Students, block_schedule, variant)
+          VALUES (
+            (SELECT Program_ID FROM Programs WHERE Program_Name = $1),
+            $2,
+            $3,
+            $4,
+            $5,
+            $6
+          )
+          RETURNING Block_ID;
+        `;
+        const values = [program, blockKey, season, numStudents, JSON.stringify(blockData.schedule), variant];
+        try{
+          const res = await pool.query(query, values);
+          const blockId = res.rows[0].block_id;
+          console.log(`Inserted block ${blockKey} with ID: ${blockId} (Num_Students: ${numStudents})`);
+          blockMap[blockKey] = blockId;
+        } catch(err){
+          console.error("Error inserting block:", err);
+          throw err;
+        }
       }
     }
   }
@@ -170,14 +147,15 @@ async function storeStudentAssignments(assignments, blockMap){
 
     for(const season of ['fall', 'winter']){
       const scheduleArray = assignment[season + 'Schedule'];
-      if(scheduleArray && scheduleArray.length > 0){
-        const groups = groupScheduleSections(scheduleArray);
-        const blockKey = `${progName}-${season}`;
+      const variant = assignment[season + 'Variant'];
+      if(scheduleArray && variant != null){
+        const blockKey = `${progName}-${season}-variant${variant}`;
         const blockId = blockMap[blockKey];
         if(!blockId){
           console.error(`No block ID foudn for ${blockKey}`);
           continue;
         }
+        const groups = groupScheduleSections(scheduleArray);
         for(const courseCode in groups){
           const group = groups[courseCode];
           const lectureId = group.lecture ? group.lecture.id : null;
