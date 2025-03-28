@@ -243,6 +243,25 @@ app.post("/api/reset", async (req, res) => {
   }
 });
 
+app.get("/api/assignments", async (req, res) => {
+  try{
+    const result = await pool.query(`
+      SELECT s.Student_ID, s.Email, p.Program_Name as Program,
+             MIN(CASE WHEN b.Season = 'fall' THEN b.variant END) as Fall_Variant,
+             MIN(CASE WHEN b.Season = 'winter' THEN b.variant END) as Winter_Variant
+      FROM Schedules sch
+      JOIN Students s ON sch.FK_Student_ID = s.Student_ID
+      JOIN Blocks b ON sch.FK_Block_ID = b.Block_ID
+      JOIN Programs p ON s.FK_Program_ID = p.Program_ID
+      GROUP BY s.Student_ID, s.Email, p.Program_Name
+      ORDER BY s.Student_ID;
+    `);
+    res.json({ assignments: result.rows });
+  } catch (err){
+    res.status(500).json({ error: err.message});
+  }
+});
+
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);

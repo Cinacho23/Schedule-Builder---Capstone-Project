@@ -48,7 +48,6 @@ const DisplaySchedules = () => {
 
   const [programs, setPrograms] = useState([]);
   const [selectedProgram, setSelectedProgram] = useState("");
-  //const [blocks, setBlocks] = useState([]);
   const [blocksData, setBlocksData] = useState({});
   const [selectedBlock, setSelectedBlock] = useState("");
   const [variants, setVariants] = useState([]);
@@ -140,6 +139,38 @@ const DisplaySchedules = () => {
     }
   }, [selectedProgram, selectedBlock, selectedVariant]);
 
+  const exportAssignmentsCSV = () => {
+    fetch("http://localhost:3001/api/assignments")
+      .then((res) => res.json())
+      .then((data) => {
+        console.log("Assignments fetched:", data);
+        const assignments = data.assignments || [];
+        const header = ["Student_ID", "Email", "Program", "Fall_Variant", "Winter_Variant"];
+        const csvRows = [];
+        csvRows.push(header.join(","));
+        assignments.forEach((assignment) => {
+          const row = [
+            assignment.student_id,
+            assignment.email,
+            assignment.program,
+            assignment.fall_variant || "",
+            assignment.winter_variant || ""
+          ];
+          csvRows.push(row.join(","));
+        });
+        const csvString = csvRows.join("\n");
+        const blob = new Blob([csvString], { type: "text/csv" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "assignments.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      })
+      .catch((err) => console.error("Error fetching assignments:", err));
+  };
+
   const exportSchedule = () => {
     const jsonSchedule = JSON.stringify(schedule, null, 2);
     const blob = new Blob([jsonSchedule], { type: "application/json" });
@@ -191,7 +222,7 @@ const DisplaySchedules = () => {
           value={selectedVariant}
           onChange={(e) => setSelectedVariant(e.target.value)}
         >
-          {variants.slice(0, 50).map((v, index) => (
+          {variants.map((v, index) => (
             <option key={index} value={v}>
               Variant {v}
             </option>
@@ -225,6 +256,7 @@ const DisplaySchedules = () => {
       </table>
 
       <button onClick={exportSchedule}>Export Schedule</button>
+      <button onClick={exportAssignmentsCSV}>Export Assignments CSV</button>
     </div>
   );
 };
