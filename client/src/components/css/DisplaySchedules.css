@@ -1,0 +1,176 @@
+/* Import Google Font */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap");
+
+.main-div-display-schedules {
+  background-color: black;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: row;
+}
+
+.schedule-table-div {
+  width: 100%;
+  margin-left: 2em;
+  display: flex;
+  justify-content: center;
+}
+
+/* Button style is sourced from https://uiverse.io/reshades/dull-snake-38 */
+.export-button {
+  background-color: red;
+  color: white;
+  width: 20em;
+  height: 2.9em;
+  border: red 0.2em solid;
+  border-radius: 11px;
+  text-align: right;
+  transition: all 0.6s ease;
+  margin-top: 1em;
+}
+
+.export-button:hover {
+  background-color: #404040;
+  cursor: pointer;
+  border: #404040 0.2em solid;
+}
+
+.export-button svg {
+  width: 1.6em;
+  margin: -0.2em 0.8em 1em;
+  position: absolute;
+  display: flex;
+  transition: all 0.6s ease;
+}
+
+.export-button:hover svg {
+  transform: translateX(5px);
+}
+
+.text {
+  margin: 0 1.5em;
+}
+
+.dropdown-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 250px;
+}
+
+.dropdown-label {
+  font-size: 14px;
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: white;
+  margin-top: 1em;
+}
+
+.dropdown-select {
+  padding: 4px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+  color: #333;
+  font-size: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.dropdown-select:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 4px rgba(0, 123, 255, 0.5);
+  outline: none;
+}
+
+.dropdown-container-div {
+  margin-left: 1em;
+  margin-top: 1em;
+}
+
+.button-div {
+  display: flex;
+  flex-direction: column;
+  margin-left: 1em;
+  margin-top: 3em;
+}
+
+.schedule-table {
+  width: 80%;
+  height: 60%;
+  border-collapse: collapse;
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 2em;
+}
+
+.schedule-table th,
+.schedule-table td {
+  padding: 8px;
+  text-align: center;
+  border: 1px solid #333;
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: white;
+}
+
+.schedule-table thead {
+  background-color: #292929;
+}
+
+.schedule-table th {
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.schedule-table tbody tr:nth-child(odd) {
+  background-color: #252525;
+}
+
+.schedule-table tbody tr:hover {
+  background-color: #333;
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Button style is sourced from https://uiverse.io/reshades/dull-snake-38 */
+.back-button {
+  background-color: #404040;
+  color: white;
+  width: 10em;
+  height: 2.9em;
+  border: #404040 0.2em solid;
+  border-radius: 11px;
+  text-align: right;
+  transition: all 0.6s ease;
+  margin-top: 1em;
+}
+
+.back-button:hover {
+  background-color: red;
+  cursor: pointer;
+  border: red 0.2em solid;
+}
+
+.back-button svg {
+  width: 1.6em;
+  margin: -0.2em 0.8em 1em;
+  position: absolute;
+  display: flex;
+  transition: all 0.6s ease;
+}
+
+.back-button:hover svg {
+  transform: translateX(-5px);
+}
+
+.back-button-div {
+  margin-left: 1em;
+  position: absolute;
+  bottom: 0;
+  margin-bottom: 1em;
+}

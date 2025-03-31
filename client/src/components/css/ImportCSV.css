@@ -1,0 +1,169 @@
+/* Import Google Font */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap");
+
+.main-div-import-csv {
+  background-color: black;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  padding-left: 1em;
+  padding-right: 100px;
+}
+
+.step-2-import-courses {
+  margin-top: 2em;
+}
+
+.step-1-import-students h1 {
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: white;
+}
+
+.step-1-import-students h3 {
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: white;
+  margin-top: -0.5%;
+}
+
+.step-1-import-students h5 {
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: white;
+  margin-top: -0.5%;
+}
+
+.step-2-import-courses h1,
+.step-2-import-courses h3 {
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: white;
+}
+
+.step-2-import-courses h3 {
+  margin-top: -0.5%;
+}
+
+.step-2-import-courses h5 {
+  font-family: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
+    "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+  font-weight: normal;
+  color: white;
+  margin-top: -0.5%;
+}
+
+input {
+  color: white;
+  border-radius: 5px;
+}
+
+/* Button style is sourced from https://uiverse.io/reshades/dull-snake-38 */
+.generate-course-schedule-button {
+  background-color: red;
+  color: white;
+  width: 20em;
+  height: 2.9em;
+  border: red 0.2em solid;
+  border-radius: 11px;
+  text-align: right;
+  transition: all 0.6s ease;
+  margin-top: 4em;
+}
+
+.generate-course-schedule-button:hover {
+  background-color: #404040;
+  cursor: pointer;
+  border: #404040 0.2em solid;
+}
+
+.generate-course-schedule-button svg {
+  width: 1.6em;
+  margin: -0.2em 0.8em 1em;
+  position: absolute;
+  display: flex;
+  transition: all 0.6s ease;
+}
+
+.generate-course-schedule-button:hover svg {
+  transform: translateX(5px);
+}
+
+/* Button style is sourced from https://uiverse.io/reshades/dull-snake-38 */
+.reset-button {
+  background-color: red;
+  color: white;
+  width: 8.5em;
+  height: 2.9em;
+  border: red 0.2em solid;
+  border-radius: 11px;
+  text-align: right;
+  transition: all 0.6s ease;
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+
+.reset-button:hover {
+  background-color: #404040;
+  cursor: pointer;
+  border: #404040 0.2em solid;
+}
+
+.reset-button svg {
+  width: 1.6em;
+  margin: -0.2em 0.8em 1em;
+  position: absolute;
+  display: flex;
+  transition: all 0.6s ease;
+}
+
+.reset-button:hover svg {
+  transform: translateX(5px);
+}
+
+.text {
+  margin: 0 1.5em;
+}
+
+/* Button style is sourced from https://uiverse.io/reshades/dull-snake-38 */
+.back-button {
+  background-color: #404040;
+  color: white;
+  width: 10em;
+  height: 2.9em;
+  border: #404040 0.2em solid;
+  border-radius: 11px;
+  text-align: right;
+  transition: all 0.6s ease;
+  margin-top: 1em;
+}
+
+.back-button:hover {
+  background-color: red;
+  cursor: pointer;
+  border: red 0.2em solid;
+}
+
+.back-button svg {
+  width: 1.6em;
+  margin: -0.2em 0.8em 1em;
+  position: absolute;
+  display: flex;
+  transition: all 0.6s ease;
+}
+
+.back-button:hover svg {
+  transform: translateX(-5px);
+}
+
+.back-button-div-1 {
+  position: absolute;
+  bottom: 0;
+  margin-bottom: 1em;
+  margin-left: 0em;
+}
